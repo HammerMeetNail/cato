@@ -9,7 +9,7 @@ ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/cato ./cmd/cato
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata \
     && addgroup -g 10001 cato && adduser -D -u 10001 -G cato cato \
     && mkdir -p /app/data/covers && chown -R cato:cato /app/data
