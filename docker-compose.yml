@@ -4,7 +4,7 @@ services:
     container_name: cato
     build: .
     ports:
-      - "7080:7080"
+      - "127.0.0.1:7080:7080"
     volumes:
       - ./data:/app/data
     environment:
